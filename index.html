@@ -1,0 +1,2125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Small Town Bank</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* Sky Blue & Crisp White Theme Variables */
+        :root {
+            --bg-gradient: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 48%, #ffffff 100%);
+            --glass-bg: rgba(255, 255, 255, 0.78);
+            --glass-border: rgba(14, 165, 233, 0.22);
+            --accent-sky: #0284c7;
+            --accent-sky-bright: #38bdf8;
+            --accent-sky-glow: rgba(56, 189, 248, 0.35);
+            --text-primary: #0f172a;
+            --text-secondary: #475569;
+            --card-shadow: 0 18px 40px rgba(2, 132, 199, 0.16);
+            --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+            --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background: var(--bg-gradient);
+            color: var(--text-primary);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Ambient Floating Sky & White Orbs */
+        .ambient-layer {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .sky-orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(55px);
+            opacity: 0.75;
+            will-change: transform;
+        }
+
+        .sky-orb.one {
+            width: 340px;
+            height: 340px;
+            top: -80px;
+            left: -80px;
+            background: radial-gradient(circle, rgba(125, 211, 252, 0.75) 0%, rgba(255, 255, 255, 0) 70%);
+            animation: floatOrbA 11s var(--ease-smooth) infinite alternate;
+        }
+
+        .sky-orb.two {
+            width: 300px;
+            height: 300px;
+            bottom: -70px;
+            right: -60px;
+            background: radial-gradient(circle, rgba(56, 189, 248, 0.45) 0%, rgba(255, 255, 255, 0.9) 70%);
+            animation: floatOrbB 13s var(--ease-smooth) infinite alternate;
+        }
+
+        @keyframes floatOrbA {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(35px, 28px) scale(1.12); }
+        }
+
+        @keyframes floatOrbB {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(-30px, -25px) scale(1.1); }
+        }
+
+        /* Full Screen App Container */
+        .app-container {
+            width: 100vw;
+            height: 100vh;
+            background: rgba(255, 255, 255, 0.72);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            z-index: 1;
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            transition: background 0.5s var(--ease-smooth);
+        }
+
+        /* Header Bar */
+        .top-bar {
+            padding: 22px 20px 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 10;
+        }
+
+        .brand-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand-logo i {
+            font-size: 25px;
+            color: var(--accent-sky);
+            filter: drop-shadow(0 0 10px var(--accent-sky-glow));
+            animation: gentlePulse 3.2s ease-in-out infinite;
+        }
+
+        @keyframes gentlePulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.07); }
+        }
+
+        .brand-name {
+            font-size: 18px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            background: linear-gradient(120deg, #0284c7 10%, #0ea5e9 55%, #0369a1 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Navigation Tab Bar */
+        .tab-bar {
+            display: flex;
+            background: rgba(255, 255, 255, 0.85);
+            margin: 10px 20px 15px;
+            padding: 6px;
+            border-radius: 18px;
+            border: 1px solid var(--glass-border);
+            box-shadow: 0 6px 20px rgba(14, 165, 233, 0.08);
+        }
+
+        .tab-btn {
+            flex: 1;
+            background: none;
+            border: none;
+            color: var(--text-secondary);
+            padding: 13px 10px;
+            font-size: 13px;
+            font-weight: 600;
+            border-radius: 14px;
+            cursor: pointer;
+            transition: all 0.35s var(--ease-spring);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .tab-btn.active {
+            background: linear-gradient(135deg, #38bdf8 0%, #0284c7 100%);
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            box-shadow: 0 6px 18px rgba(2, 132, 199, 0.28);
+            transform: translateY(-1px);
+        }
+
+        /* Main Content Container */
+        .app-content {
+            flex: 1;
+            overflow-y: auto;
+            padding: 5px 20px 30px;
+            scrollbar-width: none;
+        }
+
+        .app-content::-webkit-scrollbar {
+            display: none;
+        }
+
+        /* Smooth Screen Transitions */
+        .screen {
+            display: none;
+            will-change: transform, opacity;
+        }
+
+        .screen.active {
+            display: block;
+            animation: smoothScreenEnter 0.45s var(--ease-smooth) forwards;
+        }
+
+        @keyframes smoothScreenEnter {
+            0% { opacity: 0; transform: translateY(18px) scale(0.99); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        /* Feedback Status Classes */
+        .shake-error {
+            animation: shake 0.42s var(--ease-smooth);
+            border: 1.5px solid #ef4444 !important;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-8px); }
+            40%, 80% { transform: translateX(8px); }
+        }
+
+        .success-animate {
+            animation: successPop 0.48s var(--ease-spring);
+            border: 1.5px solid #0ea5e9 !important;
+        }
+
+        @keyframes successPop {
+            0% { transform: scale(1); }
+            45% { transform: scale(1.025); }
+            100% { transform: scale(1); }
+        }
+
+        /* Sky & White Virtual Card */
+        .virtual-card {
+            background: linear-gradient(135deg, #38bdf8 0%, #0284c7 62%, #0369a1 100%);
+            border-radius: 26px;
+            padding: 26px;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.55);
+            box-shadow: var(--card-shadow), inset 0 1px 2px rgba(255, 255, 255, 0.7);
+            margin-bottom: 25px;
+            color: #ffffff;
+            transition: transform 0.35s var(--ease-smooth), box-shadow 0.35s var(--ease-smooth);
+        }
+
+        .virtual-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 22px 45px rgba(2, 132, 199, 0.24);
+        }
+
+        .virtual-card::before {
+            content: '';
+            position: absolute;
+            top: -35%;
+            right: -15%;
+            width: 240px;
+            height: 240px;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.45) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: shimmerDrift 7s ease-in-out infinite alternate;
+        }
+
+        @keyframes shimmerDrift {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(-18px, 16px) scale(1.15); }
+        }
+
+        .card-type {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 30px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .card-chip {
+            width: 44px;
+            height: 32px;
+            background: linear-gradient(135deg, #ffffff 0%, #bae6fd 100%);
+            border-radius: 8px;
+            position: relative;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12), inset 0 1px 1px rgba(255, 255, 255, 0.9);
+        }
+
+        .card-chip::after {
+            content: '';
+            position: absolute;
+            top: 6px; left: 10px; right: 10px; bottom: 6px;
+            border: 1px solid rgba(2, 132, 199, 0.35);
+            border-radius: 3px;
+        }
+
+        .card-brand-icon {
+            font-style: italic;
+            font-weight: 800;
+            font-size: 16px;
+            color: #ffffff;
+            letter-spacing: 0.5px;
+            text-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+        }
+
+        .card-balance-label {
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.88);
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 6px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .card-balance {
+            font-size: 32px;
+            font-weight: 700;
+            color: #ffffff;
+            letter-spacing: 0.5px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            position: relative;
+            z-index: 1;
+            transition: transform 0.25s var(--ease-spring);
+        }
+
+        .card-balance:active {
+            transform: scale(0.97);
+        }
+
+        .currency-symbol {
+            color: #e0f2fe;
+        }
+
+        .card-number {
+            margin-top: 30px;
+            font-size: 16px;
+            letter-spacing: 2.5px;
+            color: rgba(255, 255, 255, 0.92);
+            font-family: 'Courier New', monospace;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Glassmorphic Sky & White Form Fields */
+        .glass-input-group {
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .glass-input-group label {
+            display: block;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-secondary);
+            margin-bottom: 8px;
+            padding-left: 4px;
+            font-weight: 600;
+        }
+
+        .input-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .input-wrapper i.fa-solid:first-of-type {
+            position: absolute;
+            left: 18px;
+            color: var(--text-secondary);
+            font-size: 18px;
+            transition: color 0.3s var(--ease-smooth), transform 0.3s var(--ease-spring);
+        }
+
+        .glass-input {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.9);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            padding: 16px 50px 16px 50px;
+            color: var(--text-primary);
+            font-size: 15px;
+            outline: none;
+            box-shadow: 0 4px 14px rgba(14, 165, 233, 0.05);
+            transition: all 0.3s var(--ease-smooth);
+        }
+
+        .glass-input:focus {
+            background: #ffffff;
+            border-color: var(--accent-sky-bright);
+            box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.18), 0 8px 20px rgba(2, 132, 199, 0.1);
+            transform: translateY(-1px);
+        }
+
+        .glass-input:focus ~ i.fa-solid:first-of-type {
+            color: var(--accent-sky);
+            transform: scale(1.06);
+        }
+
+        select.glass-input {
+            appearance: none;
+            cursor: pointer;
+            padding-right: 16px;
+        }
+
+        /* Sky & White Primary Buttons */
+        .premium-btn {
+            width: 100%;
+            background: linear-gradient(135deg, #38bdf8 0%, #0284c7 100%);
+            border: 1px solid rgba(255, 255, 255, 0.45);
+            padding: 16px;
+            border-radius: 16px;
+            color: #ffffff;
+            font-weight: 700;
+            font-size: 15px;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 8px 24px var(--accent-sky-glow);
+            transition: all 0.3s var(--ease-spring);
+            margin-top: 15px;
+        }
+
+        .premium-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 28px rgba(2, 132, 199, 0.32);
+        }
+
+        .premium-btn:active {
+            transform: scale(0.96);
+            box-shadow: 0 4px 12px var(--accent-sky-glow);
+        }
+
+        /* Recents Panel / Inbox */
+        .history-panel {
+            background: var(--glass-bg);
+            border-radius: 24px;
+            border: 1px solid var(--glass-border);
+            padding: 20px;
+            margin-top: 20px;
+            box-shadow: 0 10px 28px rgba(14, 165, 233, 0.08);
+        }
+
+        .panel-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 18px;
+        }
+
+        .panel-title {
+            font-size: 13px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--accent-sky);
+        }
+
+        .txn-list {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            max-height: 250px;
+            overflow-y: auto;
+            scrollbar-width: none;
+        }
+
+        .txn-list::-webkit-scrollbar {
+            display: none;
+        }
+
+        .txn-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px;
+            border-radius: 16px;
+            background: rgba(255, 255, 255, 0.85);
+            border: 1px solid rgba(14, 165, 233, 0.14);
+            box-shadow: 0 4px 12px rgba(14, 165, 233, 0.04);
+            animation: itemSlideIn 0.35s var(--ease-smooth) forwards;
+            transition: transform 0.25s var(--ease-spring), box-shadow 0.25s var(--ease-smooth);
+        }
+
+        @keyframes itemSlideIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .txn-item:hover {
+            transform: translateX(3px);
+            box-shadow: 0 6px 16px rgba(14, 165, 233, 0.09);
+        }
+
+        .txn-item:active {
+            transform: scale(0.98);
+        }
+
+        .txn-info {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .txn-icon {
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 15px;
+        }
+
+        .txn-icon.receive { background: rgba(14, 165, 233, 0.14); color: #0284c7; }
+        .txn-icon.send { background: rgba(239, 68, 68, 0.12); color: #dc2626; }
+
+        .txn-details p { font-size: 14px; font-weight: 600; color: var(--text-primary); }
+        .txn-details span { font-size: 11px; color: var(--text-secondary); }
+        .txn-amount { font-size: 15px; font-weight: 700; }
+        .txn-amount.plus { color: #0284c7; }
+        .txn-amount.minus { color: #dc2626; }
+
+        /* Bottom Status Area */
+        .bottom-action-bar {
+            padding: 15px 20px 25px;
+            background: rgba(255, 255, 255, 0.88);
+            border-top: 1px solid var(--glass-border);
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            backdrop-filter: blur(16px);
+        }
+
+        .bottom-action-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            color: var(--text-secondary);
+            font-size: 11px;
+            text-transform: uppercase;
+            font-weight: 600;
+            cursor: pointer;
+            transition: color 0.25s ease, transform 0.25s var(--ease-spring);
+        }
+
+        .bottom-action-item:hover {
+            color: var(--accent-sky);
+            transform: translateY(-2px);
+        }
+
+        .bottom-action-item:active {
+            color: var(--accent-sky);
+            transform: scale(0.95);
+        }
+
+        .bottom-action-item i { font-size: 20px; margin-bottom: 2px; }
+
+        /* Toast UI Notification */
+        .toast {
+            position: absolute;
+            bottom: -110px;
+            left: 20px;
+            right: 20px;
+            background: rgba(255, 255, 255, 0.96);
+            border: 1.5px solid var(--accent-sky-bright);
+            border-radius: 18px;
+            padding: 18px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            box-shadow: 0 14px 35px rgba(2, 132, 199, 0.22);
+            z-index: 100;
+            transition: all 0.45s var(--ease-spring);
+        }
+
+        .toast.show { bottom: 100px; }
+        .toast-icon {
+            width: 38px;
+            height: 38px;
+            background: rgba(56, 189, 248, 0.16);
+            color: var(--accent-sky);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+        }
+
+        .toast-text h4 { font-size: 14px; font-weight: 700; color: var(--text-primary); }
+        .toast-text p { font-size: 12px; color: var(--text-secondary); }
+
+        /* Modal Structure for Support */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.35);
+            backdrop-filter: blur(8px);
+            z-index: 50;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s var(--ease-smooth);
+        }
+
+        .modal-overlay.show { opacity: 1; pointer-events: auto; }
+
+        .modal-card {
+            background: linear-gradient(160deg, #ffffff 0%, #f0f9ff 100%);
+            border: 1px solid var(--glass-border);
+            width: 100%;
+            max-width: 360px;
+            border-radius: 24px;
+            padding: 24px;
+            position: relative;
+            box-shadow: 0 20px 50px rgba(2, 132, 199, 0.2);
+            transform: scale(0.92) translateY(10px);
+            transition: transform 0.35s var(--ease-spring);
+        }
+
+        .modal-overlay.show .modal-card { transform: scale(1) translateY(0); }
+
+        /* Agent Theme Accent */
+        .agent-theme .tab-btn.active {
+            background: linear-gradient(135deg, #0ea5e9 0%, #0369a1 100%);
+            color: #ffffff;
+        }
+        .agent-theme .premium-btn {
+            background: linear-gradient(135deg, #0ea5e9 0%, #0369a1 100%);
+            box-shadow: 0 8px 24px rgba(14, 165, 233, 0.3);
+        }
+
+        /* Admin Theme Accent */
+        .admin-theme {
+            background: linear-gradient(135deg, #e0f2fe 0%, #f8fafc 55%, #ffffff 100%) !important;
+        }
+        .admin-theme .tab-btn.active {
+            background: linear-gradient(135deg, #0284c7 0%, #075985 100%);
+            color: #ffffff;
+        }
+        .admin-theme .premium-btn {
+            background: linear-gradient(135deg, #0284c7 0%, #075985 100%);
+            box-shadow: 0 8px 24px rgba(2, 132, 199, 0.3);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="ambient-layer" aria-hidden="true">
+        <div class="sky-orb one"></div>
+        <div class="sky-orb two"></div>
+    </div>
+
+    <div class="app-container" id="main-app-container">
+
+        <div class="top-bar">
+            <div class="brand-logo">
+                <i class="fa-solid fa-building-columns"></i>
+                <span class="brand-name" id="logo-text">STB MOBILE</span>
+            </div>
+            <div style="display: flex; gap: 15px; align-items: center;">
+                <span id="header-phone" style="font-size: 11px; font-weight: 700; color: var(--text-secondary);">GUEST</span>
+                <i class="fa-solid fa-arrow-right-from-bracket" id="logout-icon" style="color: #dc2626; font-size: 16px; cursor: pointer; display: none;" onclick="logout()"></i>
+            </div>
+        </div>
+
+        <div class="tab-bar" id="app-tabs">
+            <button class="tab-btn active" id="tab-opt-1" onclick="switchTab(1)">
+                <i class="fa-solid fa-wallet"></i> Wallet
+            </button>
+            <button class="tab-btn" id="tab-opt-2" onclick="switchTab(2)">
+                <i class="fa-solid fa-paper-plane"></i> Send
+            </button>
+            <button class="tab-btn" id="tab-opt-3" onclick="switchTab(3)">
+                <i class="fa-solid fa-qrcode"></i> Receive
+            </button>
+        </div>
+
+        <div class="app-content" id="app-content-panel">
+
+            <div id="screen-auth" class="screen active">
+                <div style="text-align: center; margin-bottom: 25px; margin-top: 10px;">
+                    <h2 id="auth-title" style="font-size: 20px; font-weight: 800; color: var(--text-primary);">অ্যাকাউন্টে লগইন করুন</h2>
+                    <p id="auth-desc" style="font-size: 12px; color: var(--text-secondary); margin-top: 4px;">আপনার মোবাইল নম্বর ও পিন দিন</p>
+                </div>
+
+                <div class="glass-input-group">
+                    <label>মোবাইল নম্বর</label>
+                    <div class="input-wrapper">
+                        <input type="number" id="auth-phone" oninput="checkAuthModeChange()" class="glass-input" placeholder="01XXXXXXXXX">
+                        <i class="fa-solid fa-phone"></i>
+                    </div>
+                </div>
+
+                <div class="glass-input-group">
+                    <label id="auth-pin-label">৫ ডিজিটের পিন (PIN)</label>
+                    <div class="input-wrapper">
+                        <input type="password" id="auth-pin" class="glass-input" placeholder="•••••" maxlength="5">
+                        <i class="fa-solid fa-lock"></i>
+                        <i class="fa-solid fa-eye" id="toggle-auth-pin" style="position: absolute; left: auto; right: 18px; cursor: pointer; color: var(--text-secondary); font-size: 16px;" onclick="togglePinDotView('auth-pin', 'toggle-auth-pin')"></i>
+                    </div>
+                </div>
+
+                <div id="reg-security-section" style="display: none; padding: 18px; background: rgba(255,255,255,0.82); border-radius: 16px; border: 1px solid var(--glass-border); margin-bottom: 20px;">
+                    <p style="font-size: 11px; font-weight: 700; color: var(--accent-sky); margin-bottom: 12px;"><i class="fa-solid fa-user-shield"></i> রিকভারি সিকিউরিটি প্রশ্ন:</p>
+                    <div class="glass-input-group" style="margin-bottom: 12px;">
+                        <div class="input-wrapper">
+                            <select id="reg-question" class="glass-input" style="padding-left: 18px;">
+                                <option value="q1">আপনার প্রিয় খেলা কোনটি?</option>
+                                <option value="q2">আপনার প্রিয় রঙের নাম কী?</option>
+                                <option value="q3">আপনার ছোটবেলার প্রিয় বন্ধুর নাম কী?</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="glass-input-group" style="margin-bottom: 0;">
+                        <div class="input-wrapper">
+                            <input type="text" id="reg-answer" class="glass-input" placeholder="উত্তরটি লিখুন" style="padding-right: 16px;">
+                            <i class="fa-solid fa-circle-question"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="premium-btn" id="auth-submit-btn" onclick="executeAuthAction()">
+                    <span>লগইন করুন</span> <i class="fa-solid fa-circle-chevron-right"></i>
+                </button>
+
+                <div id="auth-footer-links" style="display: flex; justify-content: space-between; align-items: center; margin-top: 25px; padding: 0 5px;">
+                    <span onclick="toggleRegistrationMode()" id="auth-toggle-link" style="font-size: 12px; color: var(--accent-sky); font-weight: 700; cursor: pointer; text-decoration: underline;">নতুন অ্যাকাউন্ট (Register)</span>
+                    <span onclick="openSupportModal()" style="font-size: 12px; color: #0369a1; font-weight: 700; cursor: pointer; text-decoration: underline;"><i class="fa-solid fa-headset"></i> পিন ভুলে গেছেন?</span>
+                </div>
+            </div>
+
+            <div id="screen-dashboard" class="screen">
+                <div class="virtual-card">
+                    <div class="card-type">
+                        <div class="card-chip"></div>
+                        <span class="card-brand-icon" id="card-label-type"><i class="fa-brands fa-cc-mastercard"></i> Sky Gold</span>
+                    </div>
+                    <div class="card-balance-label">Total Balance</div>
+                    <div class="card-balance" onclick="toggleBalancePeek()" style="cursor: pointer;">
+                        <span class="currency-symbol">৳</span>
+                        <span id="card-balance-value">••••••</span>
+                    </div>
+                    <div class="card-number" id="card-holder-number">••••  ••••  ••••  XXXX</div>
+                </div>
+
+                <div class="history-panel">
+                    <div class="panel-header">
+                        <span class="panel-title" id="inbox-title">Recent Transactions</span>
+                        <i class="fa-solid fa-sliders" style="color: var(--text-secondary); font-size: 12px;"></i>
+                    </div>
+                    <div class="txn-list" id="global-transaction-list">
+                        <p style="color: var(--text-secondary); font-size: 12px; text-align: center; padding: 20px 0;">এখনো কোনো লেনদেন হয়নি।</p>
+                    </div>
+                </div>
+            </div>
+
+            <div id="screen-transfer" class="screen">
+                <div class="glass-input-group" style="margin-top: 10px;">
+                    <label id="send-target-label">প্রাপকের নম্বর</label>
+                    <div class="input-wrapper">
+                        <input type="number" id="send-target-phone" class="glass-input" placeholder="01XXXXXXXXX">
+                        <i class="fa-solid fa-user"></i>
+                    </div>
+                </div>
+
+                <div class="glass-input-group">
+                    <label>টাকার পরিমাণ (STD)</label>
+                    <div class="input-wrapper">
+                        <input type="number" id="send-amount" class="glass-input" placeholder="0.00">
+                        <i class="fa-solid fa-bangladeshi-taka-sign"></i>
+                    </div>
+                </div>
+
+                <div class="glass-input-group" id="send-pin-wrapper">
+                    <label>আপনার ৫ ডিজিটের পিন (PIN)</label>
+                    <div class="input-wrapper">
+                        <input type="password" id="send-pin" class="glass-input" placeholder="•••••" maxlength="5">
+                        <i class="fa-solid fa-lock"></i>
+                        <i class="fa-solid fa-eye" id="toggle-send-pin" style="position: absolute; left: auto; right: 18px; cursor: pointer; color: var(--text-secondary); font-size: 16px;" onclick="togglePinDotView('send-pin', 'toggle-send-pin')"></i>
+                    </div>
+                </div>
+
+                <div style="display: grid; grid-gap: 12px; margin-top: 25px;" id="user-transaction-buttons">
+                    <button class="premium-btn" onclick="executeUserTransaction('Send Money')" style="margin-top:0;">
+                        <i class="fa-solid fa-paper-plane"></i> Send Money
+                    </button>
+                    <button class="premium-btn" onclick="executeUserTransaction('Cash Out')" style="background: linear-gradient(135deg, #0ea5e9 0%, #0369a1 100%); box-shadow: 0 6px 24px rgba(14,165,233,0.25); margin-top:0;">
+                        <i class="fa-solid fa-money-bill-transfer"></i> Cash Out
+                    </button>
+                </div>
+
+                <button class="premium-btn" id="agent-action-btn" onclick="executeAgentSettlement()" style="display: none;">
+                    <i class="fa-solid fa-money-bill-transfer"></i> ক্যাশ আউট লেনদেন সম্পাদন
+                </button>
+            </div>
+
+            <div id="screen-receive" class="screen">
+                <div style="text-align: center; margin-top: 10px;">
+                    <div style="background: rgba(255,255,255,0.88); border: 2px dashed var(--accent-sky); padding: 30px; border-radius: 28px; display: inline-block; margin-bottom: 25px; box-shadow: 0 15px 35px rgba(2,132,199,0.14);" id="qr-box-border">
+                        <i class="fa-solid fa-qrcode" style="font-size: 150px; color: var(--accent-sky); filter: drop-shadow(0 6px 14px rgba(2,132,199,0.2));"></i>
+                    </div>
+
+                    <p style="color: var(--text-secondary); font-size: 13px; line-height: 1.6; margin-bottom: 30px; padding: 0 15px;">
+                        এই কিউআর কোড স্ক্যান করে অথবা নিচে দেওয়া ওয়ালেট কোড শেয়ার করে সরাসরি ফান্ড গ্রহণ করুন।
+                    </p>
+
+                    <div class="glass-input-group" style="text-align: left; margin-bottom: 25px;">
+                        <label>আপনার ওয়ালেট কোড</label>
+                        <div class="input-wrapper">
+                            <input type="text" id="shareable-wallet-code" class="glass-input" value="01XXXXXXXXX" readonly style="color: var(--accent-sky); text-align: center; font-weight: 700; padding: 16px; font-size: 16px; letter-spacing: 1px;">
+                            <i class="fa-regular fa-copy" style="position: absolute; left: auto; right: 18px; cursor: pointer; color: var(--accent-sky); font-size: 18px;" onclick="copyWalletCode()"></i>
+                        </div>
+                    </div>
+
+                    <div style="background: rgba(255, 255, 255, 0.85); border: 1px solid var(--glass-border); border-radius: 24px; padding: 20px; text-align: left; box-shadow: 0 10px 25px rgba(14,165,233,0.08);">
+                        <h3 style="font-size: 14px; font-weight: 700; color: var(--accent-sky); margin-bottom: 15px; text-transform: uppercase; letter-spacing: 1px;"><i class="fa-solid fa-hand-holding-dollar"></i> আবেদন করুন ব্যাংক লোন</h3>
+                        <div class="glass-input-group" style="margin-bottom: 12px;">
+                            <label>আপনার নাম</label>
+                            <div class="input-wrapper">
+                                <input type="text" id="loan-user-name" class="glass-input" placeholder="পূর্ণ নাম লিখুন" style="padding: 12px 12px 12px 45px;">
+                                <i class="fa-solid fa-signature" style="position: absolute; left: 15px; font-size: 14px;"></i>
+                            </div>
+                        </div>
+                        <div class="glass-input-group" style="margin-bottom: 12px;">
+                            <label>লোনের পরিমাণ (STD)</label>
+                            <div class="input-wrapper">
+                                <input type="number" id="loan-requested-amount" class="glass-input" placeholder="0.00" style="padding: 12px 12px 12px 45px;">
+                                <i class="fa-solid fa-bangladeshi-taka-sign" style="position: absolute; left: 15px; font-size: 14px;"></i>
+                            </div>
+                        </div>
+                        <div class="glass-input-group" style="margin-bottom: 15px;">
+                            <label>৫ ডিজিটের অ্যাকাউন্ট পিন</label>
+                            <div class="input-wrapper">
+                                <input type="password" id="loan-user-pin" class="glass-input" placeholder="•••••" maxlength="5" style="padding: 12px 12px 12px 45px;">
+                                <i class="fa-solid fa-lock" style="position: absolute; left: 15px; font-size: 14px;"></i>
+                            </div>
+                        </div>
+                        <button class="premium-btn" onclick="submitLoanApplication()" style="padding: 12px; font-size: 14px; margin-top: 5px;">লোন রিকোয়েস্ট পাঠান</button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="screen-admin" class="screen">
+                <div style="padding-bottom: 10px;">
+                    <h3 style="font-size: 16px; font-weight: 800; color: var(--accent-sky); margin-bottom: 15px;"><i class="fa-solid fa-sliders"></i> অ্যাকাউন্ট কন্ট্রোল সেন্টার</h3>
+                </div>
+
+                <div class="glass-input-group">
+                    <label>টার্গেট অ্যাকাউন্ট নম্বর</label>
+                    <div class="input-wrapper">
+                        <input type="number" id="admin-target-phone" class="glass-input" placeholder="01XXXXXXXXX">
+                        <i class="fa-solid fa-user-gear"></i>
+                    </div>
+                </div>
+
+                <div class="glass-input-group">
+                    <label>নতুন ব্যালেন্স সেট করুন (STD)</label>
+                    <div class="input-wrapper">
+                        <input type="number" id="admin-target-balance" class="glass-input" placeholder="0.00">
+                        <i class="fa-solid fa-bangladeshi-taka-sign"></i>
+                    </div>
+                </div>
+
+                <button class="premium-btn" onclick="executeAdminAction('balance')" style="margin-top: 10px;">
+                    <i class="fa-solid fa-pen-to-square"></i> ব্যালেন্স পরিবর্তন করুন
+                </button>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; grid-auto-flow: column; gap: 12px; margin-top: 15px;">
+                    <button class="premium-btn" onclick="executeAdminAction('suspended')" style="background: linear-gradient(135deg, #ef4444 0%, #b91c1c 100%); box-shadow: 0 6px 20px rgba(239,68,68,0.22); margin-top: 0;">
+                        <i class="fa-solid fa-ban"></i> সাসপেন্ড
+                    </button>
+                    <button class="premium-btn" onclick="executeAdminAction('active')" style="background: linear-gradient(135deg, #38bdf8 0%, #0284c7 100%); box-shadow: 0 6px 20px rgba(2,132,199,0.22); margin-top: 0;">
+                        <i class="fa-solid fa-circle-check"></i> সচল করুন
+                    </button>
+                </div>
+
+                <div style="margin-top: 25px; border-top: 1px solid var(--glass-border); padding-top: 20px;">
+                    <h3 style="font-size: 14px; font-weight: 700; color: var(--accent-sky); margin-bottom: 12px;"><i class="fa-solid fa-landmark"></i> লোন রিকোয়েস্ট ম্যানেজমেন্ট (অ্যাডমিন)</h3>
+                    <div id="admin-loan-request-list" style="background: rgba(255,255,255,0.82); border: 1px solid var(--glass-border); border-radius: 16px; padding: 12px; max-height: 200px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px;">
+                        <p style="color: var(--text-secondary); font-size: 12px; text-align: center; padding: 10px 0;">কোনো লোন রিকোয়েস্ট পেন্ডিং নেই।</p>
+                    </div>
+                </div>
+
+                <div style="margin-top: 25px; border-top: 1px solid var(--glass-border); padding-top: 20px;">
+                    <h3 style="font-size: 14px; font-weight: 700; color: var(--accent-sky); margin-bottom: 12px;"><i class="fa-solid fa-users"></i> রেজিস্টার্ড ইউজার লিস্ট (<span id="admin-user-count">0</span>)</h3>
+                    <div id="admin-user-list" style="background: rgba(255,255,255,0.82); border: 1px solid var(--glass-border); border-radius: 16px; padding: 12px; max-height: 180px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px;">
+                    </div>
+                </div>
+
+                <div style="padding: 20px 0; border-top: 1px solid var(--glass-border); margin-top: 20px;">
+                    <h3 style="font-size: 14px; color: var(--text-primary); margin-bottom: 15px;"><i class="fa-solid fa-envelope"></i> ইনবক্স মেসেজ পাঠান</h3>
+
+                    <div class="glass-input-group">
+                        <label>টার্গেট নম্বর (সবার জন্য All লিখুন)</label>
+                        <div class="input-wrapper">
+                            <input type="text" id="admin-msg-target" class="glass-input" placeholder="01XXXXXXXXX or All">
+                            <i class="fa-solid fa-bullseye"></i>
+                        </div>
+                    </div>
+
+                    <div class="glass-input-group">
+                        <label>মেসেজ লিখুন</label>
+                        <div class="input-wrapper">
+                            <input type="text" id="admin-msg-text" class="glass-input" placeholder="আপনার মেসেজ এখানে লিখুন...">
+                            <i class="fa-solid fa-comment-dots"></i>
+                        </div>
+                    </div>
+
+                    <button class="premium-btn" onclick="sendAdminMessage()" style="background: linear-gradient(135deg, #0ea5e9 0%, #0369a1 100%); box-shadow: 0 6px 24px rgba(14, 165, 233, 0.25);">
+                        <i class="fa-solid fa-paper-plane"></i> মেসেজ পাঠান
+                    </button>
+                </div>
+            </div>
+
+            <div id="screen-agent-panel" class="screen">
+                <div style="padding-bottom: 10px;">
+                    <h3 style="font-size: 16px; font-weight: 800; color: var(--accent-sky); margin-bottom: 15px;"><i class="fa-solid fa-briefcase"></i> এজেন্ট কন্ট্রোল প্যানেল</h3>
+                </div>
+
+                <div class="glass-input-group">
+                    <label>গ্রাহকের অ্যাকাউন্ট নম্বর</label>
+                    <div class="input-wrapper">
+                        <input type="number" id="agent-control-target-phone" class="glass-input" placeholder="01XXXXXXXXX">
+                        <i class="fa-solid fa-user-lock"></i>
+                    </div>
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 15px;">
+                    <button class="premium-btn" onclick="executeAgentAction('suspend')" style="background: linear-gradient(135deg, #ef4444 0%, #b91c1c 100%); box-shadow: 0 6px 20px rgba(239,68,68,0.22); margin-top: 0;">
+                        <i class="fa-solid fa-ban"></i> ২৪ঘণ্টা সাসপেন্ড
+                    </button>
+                    <button class="premium-btn" onclick="executeAgentAction('active')" style="background: linear-gradient(135deg, #38bdf8 0%, #0284c7 100%); box-shadow: 0 6px 20px rgba(2,132,199,0.22); margin-top: 0;">
+                        <i class="fa-solid fa-circle-check"></i> সচল করুন
+                    </button>
+                </div>
+
+                <div style="margin-top: 25px; border-top: 1px solid var(--glass-border); padding-top: 20px;">
+                    <h3 style="font-size: 14px; font-weight: 700; color: var(--accent-sky); margin-bottom: 12px;"><i class="fa-solid fa-hand-holding-dollar"></i> কাস্টমার লোন রিকোয়েস্ট (সীমা: ৫,০০০-৫০,০০০)</h3>
+                    <div id="agent-loan-request-list" style="background: rgba(255,255,255,0.82); border: 1px solid var(--glass-border); border-radius: 16px; padding: 12px; max-height: 200px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px;">
+                        <p style="color: var(--text-secondary); font-size: 12px; text-align: center; padding: 10px 0;">কোনো লোন রিকোয়েস্ট পেন্ডিং নেই।</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="bottom-action-bar">
+            <div class="bottom-action-item" onclick="showNotification('Secure System', 'STB Double-Shield encryption is monitoring current sessions.', 'fa-shield-halved')">
+                <i class="fa-solid fa-shield-halved" style="color: var(--accent-sky);"></i>
+                Secure
+            </div>
+            <div class="bottom-action-item" onclick="showNotification('Biometrics Active', 'STB Fast-Pay Touch ID successfully initialized.', 'fa-fingerprint')">
+                <i class="fa-solid fa-fingerprint"></i>
+                Touch-ID
+            </div>
+            <div class="bottom-action-item" onclick="openSupportModal()">
+                <i class="fa-solid fa-headset"></i>
+                Support
+            </div>
+        </div>
+
+        <div id="toast" class="toast">
+            <div class="toast-icon">
+                <i class="fa-solid fa-circle-check"></i>
+            </div>
+            <div class="toast-text">
+                <h4 id="toast-title">Success</h4>
+                <p id="toast-body">Your request was processed successfully.</p>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="modal-overlay" id="support-modal">
+        <div class="modal-card">
+            <i class="fa-solid fa-xmark" style="position: absolute; right: 20px; top: 20px; font-size: 18px; cursor: pointer; color: var(--text-secondary);" onclick="closeSupportModal()"></i>
+
+            <div style="text-align: center; margin-bottom: 20px;">
+                <i class="fa-solid fa-robot" style="font-size: 32px; color: var(--accent-sky); margin-bottom: 10px;"></i>
+                <h3 style="font-size: 16px; font-weight: 800; color: var(--text-primary);">অটোমেটিক ব্যাংক সাপোর্ট</h3>
+                <p style="font-size: 11px; color: var(--text-secondary); margin-top: 4px;">১০০+ র‍্যান্ডম পুল রিকভারি অ্যালগরিদম সক্রিয়</p>
+            </div>
+
+            <div id="support-step-1" style="display: block;">
+                <div class="glass-input-group" style="margin-bottom: 15px;">
+                    <label>অ্যাকাউন্ট নম্বর</label>
+                    <div class="input-wrapper">
+                        <input type="number" id="support-phone-input" class="glass-input" placeholder="01XXXXXXXXX" style="padding: 12px 12px 12px 45px;">
+                        <i class="fa-solid fa-phone" style="position: absolute; left: 15px; font-size: 14px;"></i>
+                    </div>
+                </div>
+                <button class="premium-btn" onclick="verifySupportPhone()" style="padding: 12px; font-size: 13px;">অ্যাকাউন্ট চেক করুন</button>
+            </div>
+
+            <div id="support-step-2" style="display: none;">
+                <div style="background: rgba(240,249,255,0.9); padding: 12px; border-radius: 12px; border: 1px solid var(--glass-border); margin-bottom: 15px; font-size: 12px;">
+                    <span style="color: var(--text-secondary); font-size: 10px;">নিরাপত্তা প্রশ্ন:</span>
+                    <p id="support-question-text" style="font-weight: 700; margin-top: 2px; color: var(--text-primary);">লোড হচ্ছে...</p>
+                </div>
+                <div class="glass-input-group" style="margin-bottom: 15px;">
+                    <label>আপনার সঠিক উত্তর</label>
+                    <div class="input-wrapper">
+                        <input type="text" id="support-answer-input" class="glass-input" placeholder="উত্তরটি লিখুন" style="padding: 12px 12px 12px 45px;">
+                        <i class="fa-solid fa-key" style="position: absolute; left: 15px; font-size: 14px;"></i>
+                    </div>
+                </div>
+                <button class="premium-btn" onclick="verifySupportAnswer()" style="padding: 12px; font-size: 13px;">উত্তর যাচাই করুন</button>
+            </div>
+
+            <div id="support-step-3" style="display: none; text-align: center;">
+                <p style="font-size: 11px; color: #0284c7; font-weight: 700; margin-bottom: 15px;"><i class="fa-solid fa-circle-check"></i> ভেরিফিকেশন সফল হয়েছে!</p>
+
+                <div class="glass-input-group" style="margin-bottom: 15px; text-align: left;">
+                    <label>১০০+ পুল থেকে জেনারেট হওয়া নতুন পিন</label>
+                    <div class="input-wrapper">
+                        <input type="text" id="support-new-pin-input" class="glass-input" readonly style="text-align: center; letter-spacing: 6px; font-size: 18px; font-weight: 900; padding: 12px; color: var(--accent-sky);">
+                    </div>
+                </div>
+                <button class="premium-btn" onclick="confirmSupportPINUpdate()" style="padding: 12px; font-size: 13px;">Confirm & Update PIN</button>
+            </div>
+        </div>
+    </div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+        import { getDatabase, ref, set, get, update, onValue, runTransaction } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-database.js";
+
+        // Firebase Configuration
+        const firebaseConfig = {
+          apiKey: "AIzaSyAwghLXNZc5Slck9mRh6gv--o1NdWe3Jcs",
+          authDomain: "small-town-bank-9d5fc.firebaseapp.com",
+          databaseURL: "https://small-town-bank-9d5fc-default-rtdb.firebaseio.com",
+          projectId: "small-town-bank-9d5fc",
+          storageBucket: "small-town-bank-9d5fc.firebasestorage.app",
+          messagingSenderId: "936871891583",
+          appId: "1:936871891583:web:32ed881860ad0a6c15a54a",
+          measurementId: "G-PNEVQV4LG9"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getDatabase(app);
+
+        // Role Credentials
+        const adminNumber = "01863062759";
+        const adminPin = "narutotx12";
+        const agentNumber = "01777777777";
+        const agentPassword = "smalltownstb";
+
+        // Generate 100 unique 5-digit PINs dynamically
+        const suggestedNewPins = [];
+        while (suggestedNewPins.length < 100) {
+            let randomPin = Math.floor(10000 + Math.random() * 90000).toString();
+            if (!suggestedNewPins.includes(randomPin)) {
+                suggestedNewPins.push(randomPin);
+            }
+        }
+
+        const securityQuestions = {
+            q1: "আপনার প্রিয় খেলা কোনটি?",
+            q2: "আপনার প্রিয় রঙের নাম কী?",
+            q3: "আপনার ছোটবেলার প্রিয় বন্ধুর নাম কী?"
+        };
+
+        // App State
+        let isLoginMode = true;
+        let currentLoggedUser = null;
+        let userRole = "user";
+        let balanceRevealed = false;
+        let cachedUserObj = null;
+        let activeTabIndex = 1;
+        let activeDatabaseListener = null;
+        let activeLoanListener = null;
+        let activeUsersListListener = null;
+
+        // Expose Global Handlers
+        window.switchTab = switchTab;
+        window.checkAuthModeChange = checkAuthModeChange;
+        window.toggleRegistrationMode = toggleRegistrationMode;
+        window.executeAuthAction = executeAuthAction;
+        window.toggleBalancePeek = toggleBalancePeek;
+        window.executeUserTransaction = executeUserTransaction;
+        window.executeAgentSettlement = executeAgentSettlement;
+        window.logout = logout;
+        window.executeAdminAction = executeAdminAction;
+        window.sendAdminMessage = sendAdminMessage;
+        window.openSupportModal = openSupportModal;
+        window.closeSupportModal = closeSupportModal;
+        window.verifySupportPhone = verifySupportPhone;
+        window.verifySupportAnswer = verifySupportAnswer;
+        window.confirmSupportPINUpdate = confirmSupportPINUpdate;
+        window.copyWalletCode = copyWalletCode;
+        window.showNotification = showNotification;
+        window.togglePinDotView = togglePinDotView;
+        window.executeAgentAction = executeAgentAction;
+        window.submitLoanApplication = submitLoanApplication;
+        window.processLoanAction = processLoanAction;
+
+        function normalizeHistory(history) {
+            if (!history) return [];
+            return Array.isArray(history) ? history.filter(Boolean) : Object.values(history).filter(Boolean);
+        }
+
+        function triggerHaptic(duration) {
+            if (navigator.vibrate) navigator.vibrate(duration);
+        }
+
+        function togglePinDotView(inputId, iconId) {
+            const pinInput = document.getElementById(inputId);
+            const eyeIcon = document.getElementById(iconId);
+
+            triggerHaptic(40);
+            if (pinInput.type === "password") {
+                pinInput.type = "text";
+                eyeIcon.classList.remove('fa-eye');
+                eyeIcon.classList.add('fa-eye-slash');
+                eyeIcon.style.color = "var(--accent-sky)";
+            } else {
+                pinInput.type = "password";
+                eyeIcon.classList.remove('fa-eye-slash');
+                eyeIcon.classList.add('fa-eye');
+                eyeIcon.style.color = "var(--text-secondary)";
+            }
+        }
+
+        function checkSuspensionRelease(user) {
+            if (user.status === 'agent_suspended' && user.suspendedUntil) {
+                return Date.now() > user.suspendedUntil;
+            }
+            return false;
+        }
+
+        function switchTab(index) {
+            if (!currentLoggedUser && userRole !== 'admin') {
+                showNotification("লগইন প্রয়োজন", "দয়া করে প্রথমে অ্যাকাউন্টে লগইন করুন।", "fa-lock");
+                return;
+            }
+
+            activeTabIndex = index;
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            document.getElementById(`tab-opt-${index}`).classList.add('active');
+
+            document.getElementById('screen-dashboard').classList.remove('active');
+            document.getElementById('screen-transfer').classList.remove('active');
+            document.getElementById('screen-receive').classList.remove('active');
+            document.getElementById('screen-admin').classList.remove('active');
+            document.getElementById('screen-agent-panel').classList.remove('active');
+
+            if (userRole === 'admin') {
+                if (index === 1) document.getElementById('screen-admin').classList.add('active');
+                else showNotification("সীমাবদ্ধ অ্যাক্সেস", "সুপার অ্যাডমিনের জন্য এই ফিচারটি প্রযোজ্য নয়।", "fa-user-lock");
+                return;
+            }
+
+            if (userRole === 'agent') {
+                if (index === 1) document.getElementById('screen-dashboard').classList.add('active');
+                else if (index === 2) document.getElementById('screen-transfer').classList.add('active');
+                else if (index === 3) document.getElementById('screen-agent-panel').classList.add('active');
+                return;
+            }
+
+            if (index === 1) document.getElementById('screen-dashboard').classList.add('active');
+            else if (index === 2) document.getElementById('screen-transfer').classList.add('active');
+            else if (index === 3) document.getElementById('screen-receive').classList.add('active');
+        }
+
+        function checkAuthModeChange() {
+            const inputVal = document.getElementById('auth-phone').value.trim();
+            const pinLabel = document.getElementById('auth-pin-label');
+            const pinInput = document.getElementById('auth-pin');
+            const submitBtn = document.getElementById('auth-submit-btn');
+            const regSection = document.getElementById('reg-security-section');
+            const toggleBox = document.getElementById('auth-footer-links');
+            const eyeIcon = document.getElementById('toggle-auth-pin');
+
+            if (inputVal === adminNumber) {
+                pinInput.type = "password";
+                pinInput.placeholder = "অ্যাডমিন সিক্রেট কোড";
+                pinInput.removeAttribute('maxlength');
+                pinLabel.innerText = "সুপার অ্যাডমিন সিক্রেট কোড";
+                regSection.style.display = "none";
+                toggleBox.style.display = "none";
+                if (eyeIcon) eyeIcon.style.display = "block";
+                submitBtn.innerHTML = `<span>🛡️ অ্যাডমিন প্যানেলে প্রবেশ করুন</span> <i class="fa-solid fa-shield-halved"></i>`;
+                submitBtn.style.background = "linear-gradient(135deg, #0284c7 0%, #075985 100%)";
+            } else if (inputVal === agentNumber) {
+                pinInput.type = "password";
+                pinInput.placeholder = "এজেন্ট পাসওয়ার্ড দিন";
+                pinInput.removeAttribute('maxlength');
+                pinLabel.innerText = "এজেন্ট পাসওয়ার্ড (Password)";
+                regSection.style.display = "none";
+                toggleBox.style.display = "none";
+                if (eyeIcon) eyeIcon.style.display = "block";
+                submitBtn.innerHTML = `<span>💼 সুপার এজেন্টে প্রবেশ করুন</span> <i class="fa-solid fa-briefcase"></i>`;
+                submitBtn.style.background = "linear-gradient(135deg, #0ea5e9 0%, #0369a1 100%)";
+            } else {
+                pinInput.type = "password";
+                pinInput.placeholder = "•••••";
+                pinInput.setAttribute('maxlength', '5');
+                pinLabel.innerText = "৫ ডিজিটের পিন (PIN)";
+                toggleBox.style.display = "flex";
+                if (eyeIcon) eyeIcon.style.display = "block";
+
+                if (!isLoginMode) {
+                    regSection.style.display = "block";
+                    submitBtn.innerHTML = `<span>রেজিস্ট্রেশন সম্পন্ন করুন</span> <i class="fa-solid fa-user-plus"></i>`;
+                } else {
+                    regSection.style.display = "none";
+                    submitBtn.innerHTML = `<span>লগইন করুন</span> <i class="fa-solid fa-circle-chevron-right"></i>`;
+                }
+                submitBtn.style.background = "linear-gradient(135deg, #38bdf8 0%, #0284c7 100%)";
+            }
+        }
+
+        function toggleRegistrationMode() {
+            isLoginMode = !isLoginMode;
+            const title = document.getElementById('auth-title');
+            const desc = document.getElementById('auth-desc');
+            const link = document.getElementById('auth-toggle-link');
+
+            if (isLoginMode) {
+                title.innerText = "অ্যাকাউন্টে লগইন করুন";
+                desc.innerText = "আপনার মোবাইল নম্বর ও পিন দিন";
+                link.innerText = "নতুন অ্যাকাউন্ট (Register)";
+            } else {
+                title.innerText = "নতুন অ্যাকাউন্ট রেজিস্ট্রেশন";
+                desc.innerText = "নম্বর এবং ৫ ডিজিটের পিন দিয়ে অ্যাকাউন্ট খুলুন";
+                link.innerText = "লগইন করুন (Login)";
+            }
+            checkAuthModeChange();
+        }
+
+        function executeAuthAction() {
+            const phone = document.getElementById('auth-phone').value.trim();
+            const pin = document.getElementById('auth-pin').value.trim();
+
+            if (!phone) {
+                triggerErrorShake('auth-phone');
+                showNotification("ভুল ইনপুট", "দয়া করে মোবাইল নম্বরটি সঠিকভাবে লিখুন।", "fa-circle-exclamation");
+                return;
+            }
+
+            if (phone === adminNumber) {
+                if (pin === adminPin) {
+                    userRole = "admin";
+                    currentLoggedUser = adminNumber;
+                    initAdminDashboard();
+                } else {
+                    triggerErrorShake('auth-pin');
+                    showNotification("লগইন ব্যর্থ", "ভুল সুপার অ্যাডমিন সিক্রেট কোড!", "fa-circle-exclamation");
+                }
+                return;
+            }
+
+            if (phone === agentNumber) {
+                if (pin === agentPassword) {
+                    const agentRef = ref(db, 'users/' + agentNumber);
+                    get(agentRef).then((snapshot) => {
+                        let isSuspended = false;
+                        if (snapshot.exists()) {
+                            const agentData = snapshot.val();
+                            if (checkSuspensionRelease(agentData)) {
+                                update(agentRef, { status: "active", suspendedUntil: null });
+                            } else if (agentData.status === 'suspended' || agentData.status === 'agent_suspended') {
+                                isSuspended = true;
+                            }
+                        }
+
+                        if (isSuspended) {
+                            showNotification("অ্যাকাউন্ট স্থগিত", "এই অ্যাকাউন্টটি বর্তমানে স্থগিত করা হয়েছে।", "fa-ban");
+                        } else {
+                            if (!snapshot.exists()) {
+                                set(agentRef, { pin: "00000", balance: 5000, status: "active", history: [] });
+                            }
+                            userRole = "agent";
+                            currentLoggedUser = agentNumber;
+                            initAgentDashboard();
+                        }
+                    });
+                } else {
+                    triggerErrorShake('auth-pin');
+                    showNotification("লগইন ব্যর্থ", "ভুল এজেন্ট পাসওয়ার্ড!", "fa-circle-exclamation");
+                }
+                return;
+            }
+
+            if (!pin || pin.length !== 5) {
+                triggerErrorShake('auth-pin');
+                showNotification("ভুল পিন", "পিন নম্বরটি অবশ্যই ৫ ডিজিটের হতে হবে!", "fa-circle-exclamation");
+                return;
+            }
+
+            const targetUserRef = ref(db, 'users/' + phone);
+
+            if (isLoginMode) {
+                get(targetUserRef).then((snapshot) => {
+                    if (!snapshot.exists()) {
+                        showNotification("অ্যাকাউন্ট পাওয়া যায়নি", "এই নম্বরে কোনো অ্যাকাউন্ট নেই! আগে রেজিস্ট্রেশন করুন।", "fa-triangle-exclamation");
+                    } else {
+                        const user = snapshot.val();
+                        if (checkSuspensionRelease(user)) {
+                            user.status = "active";
+                            update(targetUserRef, { status: "active", suspendedUntil: null });
+                        }
+
+                        if (user.pin !== pin) {
+                            triggerErrorShake('auth-pin');
+                            showNotification("ভুল পিন", "ভুল পিন নম্বর! আবার চেষ্টা করুন।", "fa-lock");
+                        } else if (user.status === 'suspended') {
+                            showNotification("অ্যাকাউন্ট স্থগিত", "অ্যাডমিন কর্তৃক আপনার অ্যাকাউন্টটি সাসপেন্ড করা আছে।", "fa-ban");
+                        } else if (user.status === 'agent_suspended') {
+                            const remaining = Math.ceil((user.suspendedUntil - Date.now()) / (1000 * 60 * 60));
+                            showNotification("অ্যাকাউন্ট স্থগিত", `এজেন্ট কর্তৃক অ্যাকাউন্টটি স্থগিত আছে। সচল হতে ${remaining} ঘণ্টা বাকি।`, "fa-ban");
+                        } else {
+                            userRole = "user";
+                            currentLoggedUser = phone;
+                            initUserDashboard();
+                        }
+                    }
+                }).catch(() => {
+                    showNotification("সার্ভার ত্রুটি", "ডাটাবেজ কানেকশন করতে সমস্যা হচ্ছে।", "fa-wifi");
+                });
+            } else {
+                const qKey = document.getElementById('reg-question').value;
+                const qAns = document.getElementById('reg-answer').value.trim();
+
+                if (!qAns) {
+                    triggerErrorShake('reg-answer');
+                    showNotification("রিকভারি তথ্য", "নিরাপত্তা প্রশ্নের উত্তরটি অবশ্যই দিন!", "fa-circle-question");
+                    return;
+                }
+
+                get(targetUserRef).then((snapshot) => {
+                    if (snapshot.exists()) {
+                        showNotification("রেজিস্ট্রেশন ব্যর্থ", "এই নম্বরটি সিস্টেমে অলরেডি রেজিস্টার্ড করা আছে!", "fa-id-card");
+                    } else {
+                        const newUser = { pin: pin, balance: 500, status: "active", secQ: qKey, secA: qAns, history: [] };
+                        set(targetUserRef, newUser).then(() => {
+                            showNotification("সফল রেজিস্ট্রেশন", "আপনার অ্যাকাউন্টে ৫০০ STD বোনাস যোগ করা হয়েছে!", "fa-gift");
+                            document.getElementById('reg-answer').value = '';
+                            toggleRegistrationMode();
+                        });
+                    }
+                });
+            }
+        }
+
+        function initUserDashboard() {
+            triggerSuccessFeedback('main-app-container');
+            document.getElementById('screen-auth').classList.remove('active');
+            document.getElementById('screen-dashboard').classList.add('active');
+            document.getElementById('header-phone').innerText = currentLoggedUser;
+            document.getElementById('logout-icon').style.display = "block";
+            document.getElementById('shareable-wallet-code').value = currentLoggedUser;
+            document.getElementById('main-app-container').className = "app-container";
+            document.getElementById('logo-text').innerText = "STB MOBILE";
+            document.getElementById('card-label-type').innerHTML = `<i class="fa-brands fa-cc-mastercard"></i> Sky Gold`;
+            document.getElementById('card-holder-number').innerText = `••••  ••••  ••••  ${currentLoggedUser.slice(-4)}`;
+            document.getElementById('send-target-label').innerText = "প্রাপকের নম্বর";
+            document.getElementById('send-pin-wrapper').style.display = "block";
+            document.getElementById('user-transaction-buttons').style.display = "grid";
+            document.getElementById('agent-action-btn').style.display = "none";
+            document.getElementById('inbox-title').innerText = "Recent Transactions";
+            document.getElementById('tab-opt-2').innerHTML = `<i class="fa-solid fa-paper-plane"></i> Send`;
+            document.getElementById('tab-opt-3').innerHTML = `<i class="fa-solid fa-qrcode"></i> Receive`;
+
+            switchTab(1);
+            startRealtimeSynchronization(currentLoggedUser);
+        }
+
+        function initAgentDashboard() {
+            triggerSuccessFeedback('main-app-container');
+            document.getElementById('screen-auth').classList.remove('active');
+            document.getElementById('screen-dashboard').classList.add('active');
+            document.getElementById('header-phone').innerText = "AGENT";
+            document.getElementById('logout-icon').style.display = "block";
+            document.getElementById('shareable-wallet-code').value = currentLoggedUser;
+            document.getElementById('main-app-container').className = "app-container agent-theme";
+            document.getElementById('logo-text').innerText = "STB AGENT";
+            document.getElementById('card-label-type').innerHTML = `<i class="fa-solid fa-briefcase"></i> Super Agent`;
+            document.getElementById('card-holder-number').innerText = `••••  ••••  ••••  ${currentLoggedUser.slice(-4)}`;
+            document.getElementById('send-target-label').innerText = "গ্রাহকের মোবাইল নম্বর";
+            document.getElementById('send-pin-wrapper').style.display = "none";
+            document.getElementById('user-transaction-buttons').style.display = "none";
+            document.getElementById('agent-action-btn').style.display = "block";
+            document.getElementById('inbox-title').innerText = "Agent Log Ledger";
+            document.getElementById('tab-opt-2').innerHTML = `<i class="fa-solid fa-cash-register"></i> Cashier`;
+            document.getElementById('tab-opt-3').innerHTML = `<i class="fa-solid fa-user-gear"></i> Agent Control`;
+
+            switchTab(1);
+            startRealtimeSynchronization(currentLoggedUser);
+            syncLoansRealtime();
+        }
+
+        function initAdminDashboard() {
+            triggerSuccessFeedback('main-app-container');
+            document.getElementById('screen-auth').classList.remove('active');
+            document.getElementById('screen-admin').classList.add('active');
+            document.getElementById('header-phone').innerText = "ADMIN";
+            document.getElementById('logout-icon').style.display = "block";
+            document.getElementById('main-app-container').className = "app-container admin-theme";
+            document.getElementById('logo-text').innerText = "ADMIN PORTAL";
+            document.getElementById('tab-opt-1').innerHTML = `<i class="fa-solid fa-user-shield"></i> Control`;
+            document.getElementById('tab-opt-2').innerHTML = `<i class="fa-solid fa-ban"></i> Restricted`;
+            document.getElementById('tab-opt-3').innerHTML = `<i class="fa-solid fa-ban"></i> Restricted`;
+
+            activeTabIndex = 1;
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            document.getElementById('tab-opt-1').classList.add('active');
+
+            if (activeUsersListListener) activeUsersListListener();
+            const usersRef = ref(db, 'users');
+            activeUsersListListener = onValue(usersRef, (snapshot) => {
+                if (!snapshot.exists()) return;
+                const users = snapshot.val();
+                const userKeys = Object.keys(users).filter(k => k !== adminNumber && k !== agentNumber);
+                document.getElementById('admin-user-count').innerText = userKeys.length;
+
+                const listEl = document.getElementById('admin-user-list');
+                listEl.innerHTML = '';
+                userKeys.forEach(key => {
+                    const balance = Number(users[key].balance || 0);
+                    listEl.innerHTML += `
+                        <div style="display: flex; justify-content: space-between; align-items: center; padding: 10px; background: rgba(240,249,255,0.9); border-radius: 10px; font-size: 13px; border: 1px solid rgba(14,165,233,0.14);">
+                            <span style="color: #0f172a; font-weight: 600;"><i class="fa-solid fa-mobile-screen" style="color: var(--accent-sky); margin-right: 6px;"></i> ${key}</span>
+                            <span style="color: #0284c7; font-weight: 700;">৳${balance.toLocaleString()}</span>
+                        </div>
+                    `;
+                });
+            });
+
+            syncLoansRealtime();
+        }
+
+        function startRealtimeSynchronization(phone) {
+            if (activeDatabaseListener) activeDatabaseListener();
+            const userPath = ref(db, 'users/' + phone);
+            activeDatabaseListener = onValue(userPath, (snapshot) => {
+                const data = snapshot.val();
+                if (data && currentLoggedUser === phone) {
+                    if (data.status === 'suspended') {
+                        logout();
+                        showNotification("অ্যাকাউন্ট ব্যান্ড", "আপনার অ্যাকাউন্টটি অ্যাডমিন দ্বারা সাসপেন্ড করা হয়েছে!", "fa-ban");
+                        return;
+                    } else if (data.status === 'agent_suspended') {
+                        logout();
+                        showNotification("অ্যাকাউন্ট ব্যান্ড", "আপনার অ্যাকাউন্টটি এজেন্ট দ্বারা ২৪ ঘণ্টার জন্য সাসপেন্ড করা হয়েছে!", "fa-ban");
+                        return;
+                    }
+                    cachedUserObj = data;
+                    updateUIBalanceDisplay();
+                    updateTransactionsHistory(data.history);
+                }
+            });
+        }
+
+        function syncLoansRealtime() {
+            if (activeLoanListener) activeLoanListener();
+            const loansRef = ref(db, 'loans');
+            activeLoanListener = onValue(loansRef, (snapshot) => {
+                const adminContainer = document.getElementById('admin-loan-request-list');
+                const agentContainer = document.getElementById('agent-loan-request-list');
+
+                const emptyMarkup = `<p style="color: var(--text-secondary); font-size: 12px; text-align: center; padding: 10px 0;">কোনো লোন রিকোয়েস্ট পেন্ডিং নেই।</p>`;
+                if (adminContainer) adminContainer.innerHTML = '';
+                if (agentContainer) agentContainer.innerHTML = '';
+
+                if (!snapshot.exists()) {
+                    if (adminContainer) adminContainer.innerHTML = emptyMarkup;
+                    if (agentContainer) agentContainer.innerHTML = emptyMarkup;
+                    return;
+                }
+
+                const loans = snapshot.val();
+                let adminCount = 0, agentCount = 0;
+
+                Object.keys(loans).forEach(loanId => {
+                    const item = loans[loanId];
+                    if (item.status === 'pending') {
+                        const cardHTML = `
+                            <div style="background: rgba(240,249,255,0.92); padding: 12px; border-radius: 12px; border: 1px solid var(--glass-border); font-size: 12px;">
+                                <p style="font-weight:700; color:#0f172a;"><i class="fa-solid fa-user" style="color:var(--accent-sky);"></i> ${item.name} (${item.phone})</p>
+                                <p style="color:var(--text-secondary); margin: 3px 0;">পরিমাণ: <span style="color:var(--accent-sky); font-weight:700;">৳${Number(item.amount).toLocaleString()}</span></p>
+                                <div style="display:flex; gap: 8px; margin-top:8px;">
+                                    <button class="premium-btn" onclick="processLoanAction('${loanId}', 'approve')" style="padding:6px; font-size:11px; margin-top:0; background:linear-gradient(135deg, #38bdf8 0%, #0284c7 100%); color:#fff;"><i class="fa-solid fa-check"></i> Approve</button>
+                                    <button class="premium-btn" onclick="processLoanAction('${loanId}', 'reject')" style="padding:6px; font-size:11px; margin-top:0; background:linear-gradient(135deg, #ef4444 0%, #b91c1c 100%); color:#fff;"><i class="fa-solid fa-xmark"></i> Reject</button>
+                                </div>
+                            </div>
+                        `;
+                        if (adminContainer) { adminContainer.innerHTML += cardHTML; adminCount++; }
+                        if (agentContainer) { agentContainer.innerHTML += cardHTML; agentCount++; }
+                    }
+                });
+
+                if (adminContainer && adminCount === 0) adminContainer.innerHTML = emptyMarkup;
+                if (agentContainer && agentCount === 0) agentContainer.innerHTML = emptyMarkup;
+            });
+        }
+
+        function submitLoanApplication() {
+            const name = document.getElementById('loan-user-name').value.trim();
+            const amount = Number(document.getElementById('loan-requested-amount').value.trim());
+            const pin = document.getElementById('loan-user-pin').value.trim();
+
+            if (!name || isNaN(amount) || amount <= 0 || !pin) {
+                triggerErrorShake('screen-receive');
+                showNotification("ইনপুট ত্রুটি", "লোন আবেদনের জন্য সব তথ্য পূরণ করুন।", "fa-triangle-exclamation");
+                return;
+            }
+
+            if (!cachedUserObj || pin !== cachedUserObj.pin) {
+                triggerErrorShake('loan-user-pin');
+                showNotification("ভুল পিন", "আপনার ৫ ডিজিটের সিক্রেট পিনটি ভুল।", "fa-lock");
+                return;
+            }
+
+            const loanId = 'loan_' + Date.now();
+            const loanRef = ref(db, 'loans/' + loanId);
+
+            set(loanRef, {
+                id: loanId,
+                phone: currentLoggedUser,
+                name: name,
+                amount: amount,
+                status: 'pending',
+                timestamp: Date.now()
+            }).then(() => {
+                triggerSuccessFeedback('screen-receive');
+                showNotification("আবেদন সফল", "আপনার লোন রিকোয়েস্টটি পর্যালোচনার জন্য পাঠানো হয়েছে।", "fa-circle-check");
+                document.getElementById('loan-user-name').value = '';
+                document.getElementById('loan-requested-amount').value = '';
+                document.getElementById('loan-user-pin').value = '';
+            });
+        }
+
+        function processLoanAction(loanId, decision) {
+            const targetLoanRef = ref(db, 'loans/' + loanId);
+
+            get(targetLoanRef).then(snapshot => {
+                if (!snapshot.exists()) return;
+                const loanData = snapshot.val();
+                if (loanData.status !== 'pending') return;
+
+                if (userRole === 'agent') {
+                    if (loanData.amount < 5000 || loanData.amount > 50000) {
+                        showNotification("সীমা লঙ্ঘন", "এজেন্ট শুধুমাত্র ৫,০০০ থেকে ৫০,০০০ টাকার লোন প্রসেস করতে পারবে।", "fa-ban");
+                        return;
+                    }
+                }
+
+                if (decision === 'reject') {
+                    update(targetLoanRef, { status: 'rejected' }).then(() => {
+                        showNotification("লোন বাতিল", "রিকোয়েস্টটি সফলভাবে রিজেক্ট করা হয়েছে।", "fa-circle-check");
+                    });
+                    return;
+                }
+
+                const customerRef = ref(db, 'users/' + loanData.phone);
+                const timeString = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+
+                runTransaction(customerRef, (curr) => {
+                    if (!curr) return curr;
+                    const hist = normalizeHistory(curr.history);
+                    hist.push({
+                        type: "Received",
+                        phone: `BANK LOAN (${userRole.toUpperCase()})`,
+                        amount: Number(loanData.amount),
+                        time: timeString
+                    });
+                    return {
+                        ...curr,
+                        balance: Number(curr.balance || 0) + Number(loanData.amount),
+                        history: hist
+                    };
+                }).then((res) => {
+                    if (res.committed && res.snapshot.exists()) {
+                        update(targetLoanRef, { status: 'approved' });
+                        showNotification("লোন অনুমোদিত", `৳${Number(loanData.amount).toLocaleString()} অনুমোদন করা হয়েছে!`, "fa-check-double");
+                    }
+                });
+            });
+        }
+
+        function toggleBalancePeek() {
+            if (!cachedUserObj) return;
+            balanceRevealed = !balanceRevealed;
+            triggerHaptic(50);
+            updateUIBalanceDisplay();
+        }
+
+        function updateUIBalanceDisplay() {
+            const balanceEl = document.getElementById('card-balance-value');
+            if (balanceRevealed) {
+                balanceEl.innerText = Number(cachedUserObj.balance || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+            } else {
+                balanceEl.innerText = "•••••";
+            }
+        }
+
+        function updateTransactionsHistory(history) {
+            const listEl = document.getElementById('global-transaction-list');
+            listEl.innerHTML = '';
+
+            const historyArray = normalizeHistory(history);
+            if (historyArray.length === 0) {
+                listEl.innerHTML = `<p style="color: var(--text-secondary); font-size: 12px; text-align: center; padding: 20px 0;">এখনো কোনো লেনদেন হয়নি।</p>`;
+                return;
+            }
+
+            historyArray.slice().reverse().forEach(item => {
+                if (item.type === 'System Message') {
+                    listEl.innerHTML += `
+                        <div class="txn-item" style="border-left: 3px solid var(--accent-sky);">
+                            <div class="txn-info" style="width: 100%;">
+                                <div class="txn-icon" style="background: rgba(56, 189, 248, 0.16); color: var(--accent-sky);">
+                                    <i class="fa-solid fa-envelope-open-text"></i>
+                                </div>
+                                <div class="txn-details" style="width: calc(100% - 56px);">
+                                    <p style="color: var(--accent-sky); font-size: 13px;">Admin Notice</p>
+                                    <span style="display: block; margin-top: 4px; font-size: 13px; color: var(--text-primary); font-weight: 500; line-height: 1.4; word-wrap: break-word;">${item.message}</span>
+                                    <span style="font-size: 10px; margin-top: 6px; display: block;">${item.time}</span>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                } else {
+                    const isReceived = (item.type === 'Received' || item.type === 'Cash Out (Recv)' || item.type === 'Cash Out Settled');
+                    const iconClass = isReceived ? 'fa-arrow-down-left' : 'fa-arrow-up-right';
+                    const stateClass = isReceived ? 'receive' : 'send';
+                    const signSymbol = isReceived ? '+' : '-';
+                    const amountClass = isReceived ? 'plus' : 'minus';
+
+                    listEl.innerHTML += `
+                        <div class="txn-item">
+                            <div class="txn-info">
+                                <div class="txn-icon ${stateClass}">
+                                    <i class="fa-solid ${iconClass}"></i>
+                                </div>
+                                <div class="txn-details">
+                                    <p>${item.type}</p>
+                                    <span>${item.phone} • ${item.time}</span>
+                                </div>
+                            </div>
+                            <span class="txn-amount ${amountClass}">
+                                ${signSymbol}৳${Number(item.amount || 0).toLocaleString()}
+                            </span>
+                        </div>
+                    `;
+                }
+            });
+        }
+
+        async function executeUserTransaction(type) {
+            const targetPhone = document.getElementById('send-target-phone').value.trim();
+            const amount = Number(document.getElementById('send-amount').value.trim());
+            const pin = document.getElementById('send-pin').value.trim();
+            const timeString = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+
+            if (!targetPhone || isNaN(amount) || amount <= 0 || !pin) {
+                triggerErrorShake('screen-transfer');
+                showNotification("ইনপুট ত্রুটি", "দয়া করে সবগুলো তথ্য সঠিকভাবে পূরণ করুন!", "fa-triangle-exclamation");
+                return;
+            }
+
+            if (targetPhone === currentLoggedUser) {
+                triggerErrorShake('screen-transfer');
+                showNotification("LENADEN BYARTHO", "Nijei nijer account e send kora sombhov noy.", "fa-ban");
+                return;
+            }
+
+            if (type === 'Cash Out' && targetPhone !== agentNumber) {
+                triggerErrorShake('screen-transfer');
+                showNotification("ক্যাশ আউট ব্যর্থ", "ক্যাশ আউট শুধুমাত্র এজেন্ট নম্বরেই সম্ভব!", "fa-user-gear");
+                return;
+            }
+
+            const senderRef = ref(db, 'users/' + currentLoggedUser);
+            const receiverRef = ref(db, 'users/' + targetPhone);
+
+            const [senderSnap, receiverSnap] = await Promise.all([get(senderRef), get(receiverRef)]);
+            if (!senderSnap.exists()) return;
+
+            const senderData = senderSnap.val();
+            if (senderData.pin !== pin) {
+                triggerErrorShake('send-pin');
+                showNotification("ভুল পিন", "ভুল পিন নম্বর! লেনদেন বাতিল করা হয়েছে।", "fa-lock");
+                return;
+            }
+            if (Number(senderData.balance || 0) < amount) {
+                triggerErrorShake('send-amount');
+                showNotification("অপর্যাপ্ত ব্যালেন্স", "দুঃখিত! আপনার অ্যাকাউন্টে পর্যাপ্ত ব্যালেন্স নেই।", "fa-wallet");
+                return;
+            }
+            if (!receiverSnap.exists()) {
+                triggerErrorShake('send-target-phone');
+                showNotification("অ্যাকাউন্ট নেই", "প্রাপকের নম্বরটি সিস্টেমে রেজিস্টার্ড নয়।", "fa-user-minus");
+                return;
+            }
+
+            const receiverData = receiverSnap.val();
+            if (receiverData.status === 'suspended' || receiverData.status === 'agent_suspended') {
+                showNotification("অ্যাকাউন্ট স্থগিত", "দুঃখিত! প্রাপকের অ্যাকাউন্টটি বর্তমানে স্থগিত আছে।", "fa-ban");
+                return;
+            }
+
+            // Atomic debit from sender first
+            const debitRes = await runTransaction(senderRef, (curr) => {
+                if (!curr || Number(curr.balance || 0) < amount) return;
+                const hist = normalizeHistory(curr.history);
+                hist.push({ type: type, phone: targetPhone, amount: amount, time: timeString });
+                return { ...curr, balance: Number(curr.balance) - amount, history: hist };
+            });
+
+            if (!debitRes.committed) {
+                triggerErrorShake('send-amount');
+                showNotification("অপর্যাপ্ত ব্যালেন্স", "লেনদেন সম্পন্ন করা যায়নি। ব্যালেন্স যাচাই করুন।", "fa-wallet");
+                return;
+            }
+
+            // Atomic credit to receiver
+            await runTransaction(receiverRef, (curr) => {
+                if (!curr) return curr;
+                const hist = normalizeHistory(curr.history);
+                hist.push({
+                    type: type === 'Cash Out' ? 'Cash Out (Recv)' : 'Received',
+                    phone: currentLoggedUser,
+                    amount: amount,
+                    time: timeString
+                });
+                return { ...curr, balance: Number(curr.balance || 0) + amount, history: hist };
+            });
+
+            triggerSuccessFeedback('screen-transfer');
+            showNotification("লেনদেন সফল", `৳${amount} সফলভাবে ${type} করা হয়েছে!`, "fa-circle-check");
+
+            document.getElementById('send-target-phone').value = '';
+            document.getElementById('send-amount').value = '';
+            document.getElementById('send-pin').value = '';
+            setTimeout(() => { switchTab(1); }, 1400);
+        }
+
+        async function executeAgentSettlement() {
+            const customerPhone = document.getElementById('send-target-phone').value.trim();
+            const amount = Number(document.getElementById('send-amount').value.trim());
+            const timeString = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+
+            if (!customerPhone || isNaN(amount) || amount <= 0) {
+                triggerErrorShake('screen-transfer');
+                showNotification("ইনপুট ত্রুটি", "দয়া করে কাস্টমার নম্বর এবং সঠিক পরিমাণ লিখুন!", "fa-triangle-exclamation");
+                return;
+            }
+
+            const agentRef = ref(db, 'users/' + agentNumber);
+            const userRef = ref(db, 'users/' + customerPhone);
+            const userSnap = await get(userRef);
+
+            if (!userSnap.exists()) {
+                triggerErrorShake('send-target-phone');
+                showNotification("অ্যাকাউন্ট নেই", "গ্রাহকের নম্বরটি সিস্টেমে রেজিস্টার্ড নয়!", "fa-user-minus");
+                return;
+            }
+
+            const userData = userSnap.val();
+            if (userData.status === 'suspended' || userData.status === 'agent_suspended') {
+                showNotification("অ্যাকাউন্ট স্থগিত", "গ্রাহকের অ্যাকাউন্টটি বর্তমানে স্থগিত করা আছে!", "fa-ban");
+                return;
+            }
+
+            if (Number(userData.balance || 0) < amount) {
+                triggerErrorShake('send-amount');
+                showNotification("অপর্যাপ্ত ব্যালেন্স", "গ্রাহকের অ্যাকাউন্টে পর্যাপ্ত ব্যালেন্স নেই!", "fa-wallet");
+                return;
+            }
+
+            const debitRes = await runTransaction(userRef, (curr) => {
+                if (!curr || Number(curr.balance || 0) < amount) return;
+                const hist = normalizeHistory(curr.history);
+                hist.push({ type: "Cash Out (Agent)", phone: agentNumber, amount: amount, time: timeString });
+                return { ...curr, balance: Number(curr.balance) - amount, history: hist };
+            });
+
+            if (!debitRes.committed) {
+                showNotification("ব্যর্থ", "গ্রাহকের ব্যালেন্স সেটেল করা যায়নি।", "fa-wallet");
+                return;
+            }
+
+            await runTransaction(agentRef, (curr) => {
+                if (!curr) return curr;
+                const hist = normalizeHistory(curr.history);
+                hist.push({ type: "Cash Out Settled", phone: customerPhone, amount: amount, time: timeString });
+                return { ...curr, balance: Number(curr.balance || 0) + amount, history: hist };
+            });
+
+            triggerSuccessFeedback('screen-transfer');
+            showNotification("সেটেলমেন্ট সফল", `কাস্টমার থেকে ৳${amount} ক্যাশআউট সম্পূর্ণ হয়েছে!`, "fa-circle-check");
+
+            document.getElementById('send-target-phone').value = '';
+            document.getElementById('send-amount').value = '';
+            setTimeout(() => { switchTab(1); }, 1400);
+        }
+
+        function executeAdminAction(actionType) {
+            const targetPhone = document.getElementById('admin-target-phone').value.trim();
+            const newBalance = document.getElementById('admin-target-balance').value.trim();
+
+            if (!targetPhone) {
+                triggerErrorShake('admin-target-phone');
+                showNotification("ইনপুট ত্রুটি", "টার্গেট অ্যাকাউন্ট নম্বরটি লিখুন!", "fa-user-gear");
+                return;
+            }
+
+            const targetRef = ref(db, 'users/' + targetPhone);
+
+            get(targetRef).then((snapshot) => {
+                if (!snapshot.exists() && targetPhone !== agentNumber) {
+                    triggerErrorShake('admin-target-phone');
+                    showNotification("রেকর্ড পাওয়া যায়নি", "এই নম্বরটি সিস্টেমে রেজিস্টার্ড নয়!", "fa-user-minus");
+                } else {
+                    const userData = snapshot.exists() ? snapshot.val() : { balance: 0, history: [], status: "active", pin: "00000" };
+                    const history = normalizeHistory(userData.history);
+
+                    if (actionType === 'balance') {
+                        if (!newBalance || isNaN(Number(newBalance))) {
+                            triggerErrorShake('admin-target-balance');
+                            showNotification("ভুল ব্যালেন্স", "সঠিক ব্যালেন্স সংখ্যাটি উল্লেখ করুন!", "fa-bangladeshi-taka-sign");
+                            return;
+                        }
+
+                        history.push({
+                            type: "Received",
+                            phone: "ADMIN (SYSTEM)",
+                            amount: Number(newBalance),
+                            time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+                        });
+
+                        update(targetRef, {
+                            balance: Number(newBalance),
+                            history: history,
+                            status: userData.status || "active",
+                            pin: userData.pin || "00000",
+                            suspendedUntil: null
+                        }).then(() => {
+                            triggerSuccessFeedback('screen-admin');
+                            showNotification("ব্যালেন্স আপডেট", `৳${newBalance} ব্যালেন্স সফলভাবে আপডেট করা হয়েছে।`, "fa-check-double");
+                            document.getElementById('admin-target-balance').value = '';
+                        });
+                    } else {
+                        const updates = { status: actionType };
+                        if (actionType === 'active') updates.suspendedUntil = null;
+                        update(targetRef, updates).then(() => {
+                            triggerSuccessFeedback('screen-admin');
+                            const statusMsg = actionType === 'suspended' ? 'সাসপেন্ড' : 'সক্রিয়';
+                            showNotification("স্ট্যাটাস আপডেট", `অ্যাকাউন্টটি সফলভাবে ${statusMsg} করা হয়েছে।`, "fa-shield-halved");
+                        });
+                    }
+                }
+            });
+        }
+
+        function executeAgentAction(actionType) {
+            const targetPhone = document.getElementById('agent-control-target-phone').value.trim();
+
+            if (!targetPhone) {
+                triggerErrorShake('agent-control-target-phone');
+                showNotification("ইনপুট ত্রুটি", "গ্রাহকের অ্যাকাউন্ট নম্বরটি লিখুন!", "fa-user-lock");
+                return;
+            }
+
+            if (targetPhone === adminNumber || targetPhone === agentNumber) {
+                showNotification("অনুমতি নেই", "এই অ্যাকাউন্টটিতে অপারেশন চালানো সম্ভব নয়!", "fa-ban");
+                return;
+            }
+
+            const targetRef = ref(db, 'users/' + targetPhone);
+
+            get(targetRef).then((snapshot) => {
+                if (!snapshot.exists()) {
+                    triggerErrorShake('agent-control-target-phone');
+                    showNotification("রেকর্ড পাওয়া যায়নি", "এই নম্বরটি সিস্টেমে রেজিস্টার্ড নয়!", "fa-user-minus");
+                    return;
+                }
+
+                const userData = snapshot.val();
+
+                if (actionType === 'suspend') {
+                    if (userData.status === 'suspended') {
+                        showNotification("অপারেশন ব্যর্থ", "অ্যাকাউন্টটি অ্যাডমিন দ্বারা স্থগিত করা আছে! আপনি পরিবর্তন করতে পারবেন না।", "fa-lock");
+                        return;
+                    }
+
+                    const releaseTime = Date.now() + (24 * 60 * 60 * 1000);
+                    update(targetRef, { status: "agent_suspended", suspendedUntil: releaseTime }).then(() => {
+                        triggerSuccessFeedback('screen-agent-panel');
+                        showNotification("সাসপেনশন সফল", "অ্যাকাউন্টটি সফলভাবে ২৪ ঘণ্টার জন্য সাসপেন্ড করা হয়েছে।", "fa-ban");
+                        document.getElementById('agent-control-target-phone').value = '';
+                    });
+                } else if (actionType === 'active') {
+                    if (userData.status === 'suspended') {
+                        showNotification("অপারেশন ব্যর্থ", "অ্যাকাউন্টটি অ্যাডমিন দ্বারা স্থগিত করা আছে! এটি সচল করা আপনার ক্ষমতার বাইরে।", "fa-user-lock");
+                        return;
+                    }
+
+                    update(targetRef, { status: "active", suspendedUntil: null }).then(() => {
+                        triggerSuccessFeedback('screen-agent-panel');
+                        showNotification("অ্যাকাউন্ট সক্রিয়", "গ্রাহকের অ্যাকাউন্টটি সফলভাবে সচল করা হয়েছে।", "fa-circle-check");
+                        document.getElementById('agent-control-target-phone').value = '';
+                    });
+                }
+            });
+        }
+
+        function sendAdminMessage() {
+            const targetPhone = document.getElementById('admin-msg-target').value.trim();
+            const msgText = document.getElementById('admin-msg-text').value.trim();
+            const timeString = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+
+            if (!targetPhone || !msgText) {
+                triggerErrorShake('admin-msg-text');
+                showNotification("ইনপুট ত্রুটি", "দয়া করে টার্গেট নম্বর এবং মেসেজ লিখুন!", "fa-triangle-exclamation");
+                return;
+            }
+
+            if (targetPhone.toLowerCase() === 'all') {
+                const usersRef = ref(db, 'users');
+                get(usersRef).then(snapshot => {
+                    if (snapshot.exists()) {
+                        const users = snapshot.val();
+                        const updates = {};
+                        Object.keys(users).forEach(phone => {
+                            const history = normalizeHistory(users[phone].history);
+                            history.push({ type: "System Message", message: msgText, time: timeString });
+                            updates['users/' + phone + '/history'] = history;
+                        });
+                        update(ref(db), updates).then(() => {
+                            triggerSuccessFeedback('screen-admin');
+                            showNotification("মেসেজ সফল", "সবার কাছে মেসেজ সফলভাবে পাঠানো হয়েছে!", "fa-envelope-circle-check");
+                            document.getElementById('admin-msg-text').value = '';
+                        });
+                    }
+                });
+            } else {
+                const targetRef = ref(db, 'users/' + targetPhone);
+                get(targetRef).then(snapshot => {
+                    if (snapshot.exists()) {
+                        const history = normalizeHistory(snapshot.val().history);
+                        history.push({ type: "System Message", message: msgText, time: timeString });
+                        update(targetRef, { history: history }).then(() => {
+                            triggerSuccessFeedback('screen-admin');
+                            showNotification("মেসেজ সফল", `${targetPhone} নম্বরে মেসেজ পাঠানো হয়েছে!`, "fa-envelope-circle-check");
+                            document.getElementById('admin-msg-text').value = '';
+                        });
+                    } else {
+                        triggerErrorShake('admin-msg-target');
+                        showNotification("রেকর্ড নেই", "এই নম্বরটি সিস্টেমে পাওয়া যায়নি!", "fa-user-minus");
+                    }
+                });
+            }
+        }
+
+        window.selectedSupportUser = null;
+
+        function openSupportModal() {
+            document.getElementById('support-phone-input').value = '';
+            document.getElementById('support-answer-input').value = '';
+            document.getElementById('support-new-pin-input').value = '';
+            document.getElementById('support-step-1').style.display = "block";
+            document.getElementById('support-step-2').style.display = "none";
+            document.getElementById('support-step-3').style.display = "none";
+            document.getElementById('support-modal').classList.add('show');
+            window.selectedSupportUser = null;
+        }
+
+        function closeSupportModal() {
+            document.getElementById('support-modal').classList.remove('show');
+        }
+
+        function verifySupportPhone() {
+            const phone = document.getElementById('support-phone-input').value.trim();
+            if (!phone) {
+                triggerErrorShake('support-phone-input');
+                return;
+            }
+            if (phone === agentNumber) {
+                showNotification("অনুমতি নেই", "এজেন্ট অ্যাকাউন্টের পিন রিকভারি এখান থেকে সম্ভব নয়!", "fa-user-lock");
+                return;
+            }
+
+            const userRef = ref(db, 'users/' + phone);
+            get(userRef).then((snapshot) => {
+                if (!snapshot.exists()) {
+                    triggerErrorShake('support-phone-input');
+                    showNotification("রেকর্ড নেই", "এই নম্বরটি ব্যাংক ডাটাবেজে পাওয়া যায়নি!", "fa-user-minus");
+                } else {
+                    const user = snapshot.val();
+                    if (!user.secQ || !user.secA) {
+                        showNotification("নিরাপত্তা ত্রুটি", "এই অ্যাকাউন্টে নিরাপত্তা প্রশ্নের ডেটা সেট নেই!", "fa-triangle-exclamation");
+                        return;
+                    }
+
+                    window.selectedSupportUser = user;
+                    window.selectedSupportUser.phone = phone;
+
+                    document.getElementById('support-question-text').innerText = securityQuestions[user.secQ] || "আপনার সিক্রেট উত্তরটি কি?";
+                    document.getElementById('support-step-1').style.display = "none";
+                    document.getElementById('support-step-2').style.display = "block";
+                    triggerHaptic(50);
+                }
+            });
+        }
+
+        function verifySupportAnswer() {
+            const inputAns = document.getElementById('support-answer-input').value.trim();
+            if (!inputAns) {
+                triggerErrorShake('support-answer-input');
+                return;
+            }
+
+            if (inputAns === window.selectedSupportUser.secA || inputAns.toLowerCase() === window.selectedSupportUser.secA.toLowerCase()) {
+                const randomPINFromPool = suggestedNewPins[Math.floor(Math.random() * suggestedNewPins.length)];
+
+                document.getElementById('support-step-2').style.display = "none";
+                document.getElementById('support-new-pin-input').value = randomPINFromPool;
+                document.getElementById('support-step-3').style.display = "block";
+                triggerSuccessFeedback('support-modal');
+            } else {
+                triggerErrorShake('support-answer-input');
+                showNotification("ভুল উত্তর", "নিরাপত্তা প্রশ্নের উত্তরটি মেলেনি! আবার চেষ্টা করুন।", "fa-circle-exclamation");
+            }
+        }
+
+        function confirmSupportPINUpdate() {
+            const newPin = document.getElementById('support-new-pin-input').value.trim();
+            if (!newPin || newPin.length !== 5) {
+                triggerErrorShake('support-new-pin-input');
+                return;
+            }
+
+            const userRef = ref(db, 'users/' + window.selectedSupportUser.phone);
+            update(userRef, { pin: newPin }).then(() => {
+                triggerHaptic(200);
+                showNotification("পিন পরিবর্তিত", "আপনার পিন সফলভাবে পরিবর্তন করা হয়েছে!", "fa-check-double");
+                closeSupportModal();
+            });
+        }
+
+        function copyWalletCode() {
+            const codeInput = document.getElementById('shareable-wallet-code');
+            codeInput.select();
+            codeInput.setSelectionRange(0, 99999);
+            navigator.clipboard.writeText(codeInput.value);
+            showNotification("কপি করা হয়েছে", "আপনার ওয়ালেট কোডটি ক্লিপবোর্ডে কপি করা হয়েছে।", "fa-circle-check");
+        }
+
+        function triggerErrorShake(elId) {
+            const el = document.getElementById(elId);
+            if (el) {
+                el.classList.add('shake-error');
+                triggerHaptic([150, 100, 150]);
+                setTimeout(() => { el.classList.remove('shake-error'); }, 420);
+            }
+        }
+
+        function triggerSuccessFeedback(elId) {
+            const el = document.getElementById(elId);
+            if (el) {
+                el.classList.add('success-animate');
+                triggerHaptic(400);
+                setTimeout(() => { el.classList.remove('success-animate'); }, 480);
+            }
+        }
+
+        function showNotification(title, body, iconClass = "fa-circle-check") {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-title').innerText = title;
+            document.getElementById('toast-body').innerText = body;
+            toast.querySelector('.toast-icon i').className = `fa-solid ${iconClass}`;
+
+            toast.classList.add('show');
+            setTimeout(() => { toast.classList.remove('show'); }, 3200);
+        }
+
+        function logout() {
+            if (activeDatabaseListener) activeDatabaseListener();
+            if (activeLoanListener) activeLoanListener();
+            if (activeUsersListListener) activeUsersListListener();
+            currentLoggedUser = null;
+            userRole = "user";
+            balanceRevealed = false;
+            cachedUserObj = null;
+
+            document.getElementById('auth-phone').value = '';
+            document.getElementById('auth-pin').value = '';
+            document.getElementById('auth-pin-label').innerText = "৫ ডিজিটের পিন (PIN)";
+            document.getElementById('auth-pin').placeholder = "•••••";
+            document.getElementById('auth-phone').placeholder = "01XXXXXXXXX";
+
+            document.getElementById('screen-auth').classList.add('active');
+            document.getElementById('screen-dashboard').classList.remove('active');
+            document.getElementById('screen-transfer').classList.remove('active');
+            document.getElementById('screen-receive').classList.remove('active');
+            document.getElementById('screen-admin').classList.remove('active');
+            document.getElementById('screen-agent-panel').classList.remove('active');
+
+            document.getElementById('header-phone').innerText = "GUEST";
+            document.getElementById('logout-icon').style.display = "none";
+            document.getElementById('main-app-container').className = "app-container";
+            document.getElementById('logo-text').innerText = "STB MOBILE";
+
+            document.getElementById('tab-opt-1').innerHTML = `<i class="fa-solid fa-wallet"></i> Wallet`;
+            document.getElementById('tab-opt-2').innerHTML = `<i class="fa-solid fa-paper-plane"></i> Send`;
+            document.getElementById('tab-opt-3').innerHTML = `<i class="fa-solid fa-qrcode"></i> Receive`;
+
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            document.getElementById('tab-opt-1').classList.add('active');
+
+            isLoginMode = true;
+            checkAuthModeChange();
+            showNotification("লগআউট সফল", "আপনার সেশনটি নিরাপদে বন্ধ করা হয়েছে।", "fa-lock-open");
+        }
+    </script>
+</body>
+</html>
